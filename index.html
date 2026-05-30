@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Generator</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header" id="appHeader">
+      <div class="logo-badge">AI</div>
+      <h1>Resume Generator</h1>
+      <p>Build a professional ATS-optimized resume powered by Claude AI</p>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-wrap" id="progressWrap">
+      <div class="steps-bar" id="stepsBar"></div>
+      <div class="step-label" id="stepLabel"></div>
+    </div>
+
+    <!-- FORM STEPS -->
+    <div class="card" id="formCard">
+
+      <!-- Step 1: Personal Info -->
+      <div class="section active" id="step1">
+        <div class="section-header">
+          <span class="step-icon">👤</span>
+          <h2>Personal Information</h2>
+        </div>
+        <div class="two-col">
+          <div class="field-group">
+            <label>First Name <span class="req">*</span></label>
+            <input id="firstName" type="text" placeholder="Arjun" />
+          </div>
+          <div class="field-group">
+            <label>Last Name <span class="req">*</span></label>
+            <input id="lastName" type="text" placeholder="Sharma" />
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field-group">
+            <label>Phone <span class="req">*</span></label>
+            <input id="phone" type="tel" placeholder="+91 98765 43210" />
+          </div>
+          <div class="field-group">
+            <label>Email <span class="req">*</span></label>
+            <input id="email" type="email" placeholder="arjun@email.com" />
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field-group">
+            <label>LinkedIn URL</label>
+            <input id="linkedin" type="text" placeholder="linkedin.com/in/arjun" />
+          </div>
+          <div class="field-group">
+            <label>GitHub URL</label>
+            <input id="github" type="text" placeholder="github.com/arjun" />
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field-group">
+            <label>Domain / Field <span class="req">*</span></label>
+            <select id="domain">
+              <option value="">Select your domain</option>
+              <option>Software Engineering / Web Development</option>
+              <option>AI / ML / Data Science</option>
+              <option>Cloud / DevOps</option>
+              <option>Cybersecurity</option>
+              <option>Mobile Development</option>
+              <option>Embedded / IoT</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Years of Experience</label>
+            <select id="expLevel">
+              <option>Fresher / 0 years</option>
+              <option>1–2 years</option>
+              <option>3–5 years</option>
+              <option>6–10 years</option>
+              <option>10+ years</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Education -->
+      <div class="section" id="step2">
+        <div class="section-header">
+          <span class="step-icon">🎓</span>
+          <h2>Education</h2>
+        </div>
+        <div id="eduList" class="dynamic-list">
+          <div class="dynamic-card edu-item">
+            <div class="two-col">
+              <div class="field-group"><label>Degree <span class="req">*</span></label><input class="edu-degree" placeholder="B.Tech Computer Science" /></div>
+              <div class="field-group"><label>Institution <span class="req">*</span></label><input class="edu-inst" placeholder="IIT Madras" /></div>
+            </div>
+            <div class="two-col">
+              <div class="field-group"><label>Year</label><input class="edu-year" placeholder="2021 – 2025" /></div>
+              <div class="field-group"><label>CGPA / %</label><input class="edu-gpa" placeholder="8.5 / 10" /></div>
+            </div>
+          </div>
+        </div>
+        <button class="add-btn" onclick="addEdu()">+ Add another education</button>
+      </div>
+
+      <!-- Step 3: Skills -->
+      <div class="section" id="step3">
+        <div class="section-header">
+          <span class="step-icon">⚡</span>
+          <h2>Technical Skills</h2>
+        </div>
+        <div class="field-group"><label>Programming Languages</label><input id="skillLang" placeholder="Python, JavaScript, Java, C++, Go" /></div>
+        <div class="field-group"><label>Frameworks &amp; Libraries</label><input id="skillFrame" placeholder="React, Node.js, FastAPI, TensorFlow, Django" /></div>
+        <div class="field-group"><label>Databases</label><input id="skillDB" placeholder="MySQL, MongoDB, PostgreSQL, Redis, SQLite" /></div>
+        <div class="field-group"><label>Tools &amp; Platforms</label><input id="skillTools" placeholder="Git, Docker, AWS, Linux, Kubernetes, VS Code" /></div>
+        <div class="field-group"><label>Other Skills</label><input id="skillOther" placeholder="REST APIs, Agile, CI/CD, Microservices" /></div>
+      </div>
+
+      <!-- Step 4: Projects -->
+      <div class="section" id="step4">
+        <div class="section-header">
+          <span class="step-icon">🚀</span>
+          <h2>Projects</h2>
+        </div>
+        <div id="projList" class="dynamic-list">
+          <div class="dynamic-card proj-item">
+            <div class="field-group"><label>Project Title <span class="req">*</span></label><input class="proj-title" placeholder="e.g. AI Chatbot using LLMs" /></div>
+            <div class="field-group"><label>Tech Stack Used</label><input class="proj-tech" placeholder="Python, LangChain, React, FastAPI" /></div>
+            <div class="field-group"><label>Description &amp; Achievements</label><textarea class="proj-desc" placeholder="Describe what you built, the problem it solved, and measurable outcomes (e.g. reduced response time by 40%)..."></textarea></div>
+          </div>
+        </div>
+        <button class="add-btn" onclick="addProj()">+ Add another project</button>
+      </div>
+
+      <!-- Step 5: Experience -->
+      <div class="section" id="step5">
+        <div class="section-header">
+          <span class="step-icon">💼</span>
+          <h2>Work Experience</h2>
+        </div>
+        <p class="hint-text">Leave blank if you're a fresher with no work experience.</p>
+        <div id="expList" class="dynamic-list">
+          <div class="dynamic-card exp-item">
+            <div class="two-col">
+              <div class="field-group"><label>Job Title</label><input class="exp-title" placeholder="Software Engineer Intern" /></div>
+              <div class="field-group"><label>Company</label><input class="exp-company" placeholder="Google" /></div>
+            </div>
+            <div class="two-col">
+              <div class="field-group"><label>Duration</label><input class="exp-dur" placeholder="Jun 2024 – Aug 2024" /></div>
+              <div class="field-group"><label>Location</label><input class="exp-loc" placeholder="Bangalore, India" /></div>
+            </div>
+            <div class="field-group"><label>Responsibilities &amp; Achievements</label><textarea class="exp-desc" placeholder="Key responsibilities, technologies used, and measurable impact..."></textarea></div>
+          </div>
+        </div>
+        <button class="add-btn" onclick="addExp()">+ Add another experience</button>
+      </div>
+
+      <!-- Step 6: Certifications & Achievements -->
+      <div class="section" id="step6">
+        <div class="section-header">
+          <span class="step-icon">🏆</span>
+          <h2>Certifications &amp; Achievements</h2>
+        </div>
+        <div class="field-group">
+          <label>Certifications</label>
+          <textarea id="certs" placeholder="AWS Certified Solutions Architect&#10;Google Data Analytics Certificate&#10;Coursera Deep Learning Specialization"></textarea>
+        </div>
+        <div class="field-group">
+          <label>Achievements &amp; Awards</label>
+          <textarea id="achievements" placeholder="Winner – HackIndia 2024&#10;Top 10 in Google Kickstart 2023&#10;Academic Excellence Award"></textarea>
+        </div>
+        <div class="field-group">
+          <label>Hobbies / Extracurriculars (optional)</label>
+          <input id="hobbies" placeholder="Open Source Contributor, Technical Blog Writer, Chess" />
+        </div>
+      </div>
+
+    </div><!-- /card -->
+
+    <!-- Navigation -->
+    <div class="nav-row" id="navRow">
+      <button class="btn-back" id="btnBack" onclick="prevStep()">← Back</button>
+      <button class="btn-next" id="btnNext" onclick="nextStep()">Next →</button>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+      <div class="loader-ring"></div>
+      <p class="loading-title">Generating your resume...</p>
+      <p class="loading-sub" id="loadingMsg">Analyzing your profile</p>
+    </div>
+
+    <!-- Result Screen -->
+    <div class="result-screen" id="resultScreen">
+      <div class="score-section">
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#e8e6ff" stroke-width="10"/>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#7c6fe0" stroke-width="10"
+              stroke-dasharray="326.7" stroke-dashoffset="326.7"
+              stroke-linecap="round" transform="rotate(-90 60 60)" id="scoreArc"/>
+          </svg>
+          <div class="score-center">
+            <span class="score-num" id="scoreNum">0</span>
+            <span class="score-denom">/100</span>
+          </div>
+        </div>
+        <div class="score-details">
+          <h3>ATS Score</h3>
+          <p id="scoreDesc">Analyzing your resume...</p>
+          <div class="score-badge" id="scoreBadge">Calculating...</div>
+        </div>
+      </div>
+
+      <div class="suggestions-card" id="suggestionsCard">
+        <h4>💡 Improvement Suggestions</h4>
+        <ul id="suggestionsList"></ul>
+      </div>
+
+      <div class="resume-section">
+        <div class="resume-header-row">
+          <h3>Your ATS-Optimized Resume</h3>
+          <div class="resume-actions">
+            <button class="action-btn" onclick="copyResume()" id="copyBtn">📋 Copy</button>
+            <button class="action-btn primary" onclick="downloadTxt()">⬇ Download .txt</button>
+          </div>
+        </div>
+        <pre class="resume-output" id="resumeOutput"></pre>
+      </div>
+
+      <button class="btn-restart" onclick="location.reload()">↺ Start Over</button>
+    </div>
+
+  </div><!-- /container -->
+
+  <script src="js/app.js"></script>
+</body>
+</html>
